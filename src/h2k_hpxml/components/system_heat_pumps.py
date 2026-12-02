@@ -170,11 +170,14 @@ def get_heat_pump(h2k_dict, model_data):
     if is_heating_cop:
         # Heating provided in COP
         hp_heating_cop = hp_heating_eff
-        hp_heating_hspf = (hp_heating_eff - 0.78) / 0.376
+        hp_heating_hspf = (hp_heating_eff - 0.78) / 0.376 #Region V
     else:
         # Heating provided in HSPF
         hp_heating_cop = hp_heating_eff * 0.376 + 0.78
-        hp_heating_hspf = hp_heating_eff
+        hp_heating_hspf = hp_heating_eff #Region V
+
+    # HOT2000 HSPF is region V; HPXML HSPF is region IV (HOT2000 user guide: V = IV / 1.15).
+    hp_heating_hspf = hp_heating_hspf * 1.15 #Region IV
 
     # Need cooling efficiency in either SEER or EER
     if is_cooling_cop:
