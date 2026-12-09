@@ -234,7 +234,7 @@ def get_basements(h2k_dict, model_data=None):
         #     "FloorType": {"WoodFrame": None},  # for now, always WoodStud
         #     # "FloorOrCeiling": "floor",
         #     "Area": foundation_tot_area,  # [ft2]
-        #     "InteriorFinish": {"Type": "none"},  # default for non-ceiling floors
+        #     "InteriorFinish": {"Type": "gypsum board"},  # default for non-ceiling floors that are adjacent to other conditioned spaces
         #     "Insulation": {
         #         "SystemIdentifier": {"@id": f"{floor_id}Insulation"},
         #         "AssemblyEffectiveRValue": floors_above_rval,

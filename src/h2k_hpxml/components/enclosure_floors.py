@@ -83,7 +83,7 @@ def get_floors(h2k_dict, model_data=None):
                 "FloorOrCeiling": "floor",
                 "FloorType": {"WoodFrame": None},  # for now, always WoodStud
                 "Area": murb_common_floor_area,  # [ft2]
-                "InteriorFinish": {"Type": "none"},  # default for non-ceiling floors
+                "InteriorFinish": {"Type": "gypsum board"},  # default for non-ceiling floors that are adjacent to other conditioned spaces
                 "Insulation": {
                     "SystemIdentifier": {"@id": "CommonSurfaceFloor1Insulation"},
                     "AssemblyEffectiveRValue": 100, #Assumed to be an adiabatic floor, but we'll put a high value to be safe
