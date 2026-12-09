@@ -111,8 +111,10 @@ def process_enclosure_components(h2k_dict, hpxml_dict, model_data, add_test_wall
         bg_heated_floor_area = model_data.get_building_detail("bg_heated_floor_area")
 
         # Check here to ensure no errors in HPXML, since bg_heated_floor_area is an input in h2k that is separate from the actual component areas
+        # (e.g. heated crawlspaces often have belowGrade=0 in H2K but are modelled as conditioned basements)
         if total_foundation_area > bg_heated_floor_area:
             bg_heated_floor_area = total_foundation_area
+            model_data.set_building_details({"bg_heated_floor_area": bg_heated_floor_area})
 
         # Update the building construction dict with the final floor area
         building_const_dict = hpxml_dict["HPXML"]["Building"]["BuildingDetails"]["BuildingSummary"][

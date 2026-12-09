@@ -147,10 +147,25 @@ def process_building_details(
         num_ag_storeys = h2k.get_selection_field(h2k_dict, "num_ag_storeys")
         building_const_dict["NumberofConditionedFloorsAboveGrade"] = num_ag_storeys
 
-        # Number of conditioned floors (including basement if applicable)
+        # Number of conditioned floors (including basement / closed crawlspace-as-basement)
         basement_dict = obj.get_val(h2k_dict, "HouseFile,House,Components,Basement")
         basement_dict = (basement_dict if isinstance(basement_dict, list) else [basement_dict])[0]
         num_bg_storeys = 1 if "@exposedSurfacePerimeter" in basement_dict.keys() else 0
+
+        # Closed crawlspaces are modelled as conditioned basements (see enclosure_crawlspaces.py).
+        # Count them as a below-grade storey when no real basement is present.
+        if num_bg_storeys == 0:
+            components = obj.get_val(h2k_dict, "HouseFile,House,Components") or {}
+            crawlspaces = components.get("Crawlspace", [])
+            crawlspaces = crawlspaces if isinstance(crawlspaces, list) else [crawlspaces]
+            for crawlspace in crawlspaces:
+                if not crawlspace:
+                    continue
+                crawlspace_venting = h2k.get_selection_field(crawlspace, "crawlspace_vented")
+                if crawlspace_venting != "outside":
+                    num_bg_storeys = 1
+                    break
+
         num_tot_storeys = num_ag_storeys + num_bg_storeys
         building_const_dict["NumberofConditionedFloors"] = num_tot_storeys
 

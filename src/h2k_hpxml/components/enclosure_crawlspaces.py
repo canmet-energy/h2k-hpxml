@@ -6,6 +6,10 @@ from .enclosure_doors import get_doors
 from .enclosure_rim_joists import get_rim_joists
 from .enclosure_windows import get_windows
 
+# EnergyPlus Kiva fatals on very short foundation walls ("cell assigned to multiple surfaces").
+# Empirically fails at H2K's 1.19 m (3.9042 ft) and succeeds at >= ~3.91 ft.
+_MIN_KIVA_FOUNDATION_WALL_HEIGHT_FT = 3.92
+
 
 # Gets all crawlspace components and possible subcomponents (windows, doors, floor headers)
 def get_crawlspaces(h2k_dict, model_data=None):
@@ -39,7 +43,6 @@ def get_crawlspaces(h2k_dict, model_data=None):
     # Closed and vented are the same in h2k except for the assumed air change rates
     for crawlspace in h2k_crawlspaces:
         model_data.inc_foundation_count()
-        model_data.inc_floor_count()
 
         crawlspace_label = crawlspace.get("Label", "No Label")
         crawlspace_venting = h2k.get_selection_field(crawlspace, "crawlspace_vented")
@@ -50,6 +53,8 @@ def get_crawlspaces(h2k_dict, model_data=None):
             model_data.inc_foundation_wall_count()
             model_data.inc_slab_count()
         else:
+            # Open crawlspaces keep a floor above; closed ones omit it (modelled as basements)
+            model_data.inc_floor_count()
             model_data.add_warning_message(
                 {
                     "message": "The model contains an open crawlspace, which does not have a direct HPXML equivalent"
@@ -61,8 +66,9 @@ def get_crawlspaces(h2k_dict, model_data=None):
         slab_id = f"Slab{model_data.get_slab_count()}"
         floor_id = f"Floor{model_data.get_floor_count()}"
 
-        # Using "crawlspace - conditioned" for vented and unvented matches h2k assumptions
-        interior_adjacent = "outside" if is_open_crawlspace else "crawlspace - conditioned"
+        # Closed crawlspaces are modelled as shallow conditioned basements (HPXML has limited crawlspace support)
+        # HPXML is also removing support for conditioned crawlspaces in 1.13.0 (next version as of this writing)
+        interior_adjacent = "outside" if is_open_crawlspace else "basement - conditioned"
 
         model_data.set_building_details(
             {
@@ -97,6 +103,25 @@ def get_crawlspaces(h2k_dict, model_data=None):
         foundation_wall_exp_area = crawlspace_exp_perimeter * crawlspace_height
         if crawlspace_exp_perimeter == 0:
             foundation_wall_exp_area = foundation_tot_perimeter * crawlspace_height
+
+        # Bump short closed-crawlspace walls so Kiva can mesh them; keep exposed length and buried depth.
+        if (not is_open_crawlspace) and crawlspace_height < _MIN_KIVA_FOUNDATION_WALL_HEIGHT_FT:
+            wall_length = (
+                foundation_wall_exp_area / crawlspace_height if crawlspace_height > 0 else 0.0
+            )
+            original_height = crawlspace_height
+            crawlspace_height = _MIN_KIVA_FOUNDATION_WALL_HEIGHT_FT
+            crawlspace_depth = min(crawlspace_depth, crawlspace_height)
+            foundation_wall_exp_area = wall_length * crawlspace_height
+            model_data.add_warning_message(
+                {
+                    "message": (
+                        f"Crawlspace '{crawlspace_label}' wall height {original_height:.3f} ft is "
+                        f"below the {_MIN_KIVA_FOUNDATION_WALL_HEIGHT_FT:.1f} ft minimum required for "
+                        "EnergyPlus Kiva; height (and wall area) were increased to avoid a simulation crash."
+                    )
+                }
+            )
 
         model_data.add_foundation_detail(
             {
@@ -147,19 +172,15 @@ def get_crawlspaces(h2k_dict, model_data=None):
         # files show attached to rim joist info, but might be able to exclude this (how to handle multiple floor headers?)
         new_foundation = {
             "SystemIdentifier": {"@id": foundation_id},
-            "FoundationType": {
-                "Crawlspace": {
-                    "Vented": is_crawlspace_vented,
-                    "Conditioned": is_crawlspace_heated,
-                }
-            },
+            "FoundationType": {"Basement": {"Conditioned": is_crawlspace_heated}},
             # "AttachedToRimJoist": {"@idref": "Temp"},
             **(
                 {"AttachedToFoundationWall": {"@idref": foundation_wall_id}}
                 if not is_open_crawlspace
                 else {}
             ),
-            "AttachedToFloor": {"@idref": floor_id},
+            # Floor above omitted for closed crawlspaces (basement model); kept for open crawlspaces
+            **({"AttachedToFloor": {"@idref": floor_id}} if is_open_crawlspace else {}),
             **({"AttachedToSlab": {"@idref": slab_id}} if not is_open_crawlspace else {}),
             "extension": {"H2kLabel": f"{crawlspace_label}"},
         }
@@ -236,24 +257,26 @@ def get_crawlspaces(h2k_dict, model_data=None):
             else {}
         )
 
-        # Floor above crawlspace
-        new_floor = {
-            "SystemIdentifier": {"@id": floor_id},
-            "ExteriorAdjacentTo": interior_adjacent,  # interior relative to crawlspace walls
-            "InteriorAdjacentTo": "conditioned space",  # the home
-            "FloorOrCeiling": "floor",
-            "FloorType": {"WoodFrame": None},  # for now, always WoodStud
-            "Area": foundation_tot_area,  # [ft2]
-            "InteriorFinish": {"Type": "not present"},  # default for non-ceiling floors
-            "Insulation": {
-                "SystemIdentifier": {"@id": f"{floor_id}Insulation"},
-                "AssemblyEffectiveRValue": round(floors_above_rval, 2),
-            },
-            "extension": {"H2kLabel": f"{crawlspace_label}"},
-        }
-
-        hpxml_floors = [*hpxml_floors, new_floor]
-        if not is_open_crawlspace:
+        # Floor above crawlspace — only for open crawlspaces.
+        # Closed crawlspaces are basements; including this floor triggers Kiva geometry errors
+        # (same reason the floor above is omitted in enclosure_basements.py).
+        if is_open_crawlspace:
+            new_floor = {
+                "SystemIdentifier": {"@id": floor_id},
+                "ExteriorAdjacentTo": interior_adjacent,  # interior relative to crawlspace walls
+                "InteriorAdjacentTo": "conditioned space",  # the home
+                "FloorOrCeiling": "floor",
+                "FloorType": {"WoodFrame": None},  # for now, always WoodStud
+                "Area": foundation_tot_area,  # [ft2]
+                "InteriorFinish": {"Type": "not present"},  # default for non-ceiling floors
+                "Insulation": {
+                    "SystemIdentifier": {"@id": f"{floor_id}Insulation"},
+                    "AssemblyEffectiveRValue": round(floors_above_rval, 2),
+                },
+                "extension": {"H2kLabel": f"{crawlspace_label}"},
+            }
+            hpxml_floors = [*hpxml_floors, new_floor]
+        else:
             hpxml_foundations = [*hpxml_foundations, new_foundation]
             hpxml_foundation_walls = [*hpxml_foundation_walls, new_foundation_wall]
             hpxml_slabs = [*hpxml_slabs, new_slab]
