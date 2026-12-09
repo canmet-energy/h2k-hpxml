@@ -136,6 +136,31 @@ def get_walls(h2k_dict, model_data=None):
 
             hpxml_walls = [*hpxml_walls, new_wall]
 
+    # HPXML requires at least one wall adjacent to outside. If every H2K wall was marked
+    # adjacent to enclosed unconditioned space, flip the smallest to outside so the sim can proceed.
+    has_outside_wall = any(w.get("ExteriorAdjacentTo") == "outside" for w in hpxml_walls)
+    if hpxml_walls and not has_outside_wall:
+        buffered_walls = [
+            w for w in hpxml_walls if w.get("ExteriorAdjacentTo") == "other non-freezing space"
+        ]
+        candidates = buffered_walls if buffered_walls else hpxml_walls
+        smallest_wall = min(candidates, key=lambda w: w.get("Area", 0))
+        wall_label = smallest_wall.get("extension", {}).get(
+            "H2kLabel", smallest_wall["SystemIdentifier"]["@id"]
+        )
+        model_data.add_warning_message(
+            {
+                "message": (
+                    "All walls are adjacent to enclosed unconditioned space "
+                    f"('other non-freezing space'), which is invalid for HPXML. "
+                    f"The smallest wall ({wall_label}, {smallest_wall.get('Area', 0)} ft2) "
+                    "has been reassigned to ExteriorAdjacentTo='outside' so the simulation "
+                    "can proceed. Please review the H2K wall adjacency inputs."
+                )
+            }
+        )
+        smallest_wall["ExteriorAdjacentTo"] = "outside"
+
     return {
         "walls": hpxml_walls,
         "windows": [*hpxml_windows, *hpxml_windows_doors],
