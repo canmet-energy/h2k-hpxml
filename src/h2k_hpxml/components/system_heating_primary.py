@@ -208,7 +208,9 @@ def get_furnace(type1_data, model_data):
     # TODO: confirm desired behaviour around auto-sizing
     furnace_dict = {
         "SystemIdentifier": {"@id": model_data.get_system_id("primary_heating")},
-        "DistributionSystem": {"@idref": model_data.get_system_id("hvac_air_distribution")},
+        "DistributionSystem": {
+            "@idref": model_data.allocate_air_distribution_for_heating_system()
+        },
         "HeatingSystemType": {"Furnace": None},  # potential to add pilot light info later
         "HeatingSystemFuel": furnace_fuel_type,
         **({} if is_auto_sized else {"HeatingCapacity": furnace_capacity}),
@@ -350,7 +352,9 @@ def get_boiler(type1_data, model_data):
     # TODO: confirm desired behaviour around auto-sizing
     boiler_dict = {
         "SystemIdentifier": {"@id": model_data.get_system_id("primary_heating")},
-        "DistributionSystem": {"@idref": model_data.get_system_id("hvac_hydronic_distribution")},
+        "DistributionSystem": {
+            "@idref": model_data.allocate_hydronic_distribution_for_heating_system()
+        },
         "HeatingSystemType": {"Boiler": None},  # potential to add pilot light info later
         "HeatingSystemFuel": boiler_fuel_type,
         **({} if is_auto_sized else {"HeatingCapacity": boiler_capacity}),
@@ -559,9 +563,8 @@ def get_p9_heating_system(type1_data, model_data):
     p9_dict = {
         "SystemIdentifier": {"@id": model_data.get_system_id("primary_heating")},
         "DistributionSystem": {
-            "@idref": model_data.get_system_id(
-                "hvac_hydronic_distribution"
-            )  # Boilers must have a hydronic system
+            # Boilers must have a hydronic system
+            "@idref": model_data.allocate_hydronic_distribution_for_heating_system()
         },
         "HeatingSystemType": {"Boiler": None},
         "HeatingSystemFuel": p9_fuel_type,

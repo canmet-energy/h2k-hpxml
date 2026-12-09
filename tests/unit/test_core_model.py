@@ -65,6 +65,8 @@ class TestSystemTracker:
         assert system.suppl_heating_distribution_types == []
         assert system.system_ids == {"primary_heating": "HeatingSystem1"}
         assert system.flue_diameters == []
+        assert system.extra_hvac_distributions == []
+        assert system.heating_system_air_distribution_ids == []
 
     def test_set_system_id(self):
         """Test setting system IDs."""
@@ -84,6 +86,17 @@ class TestSystemTracker:
         assert system.get_system_id("test") == "TestSystem1"
         assert system.get_system_id("nonexistent") is None
         assert system.get_system_id("nonexistent", "default") == "default"
+
+    def test_allocate_air_distribution_for_heating_system(self):
+        """First HeatingSystem shares primary air dist; additional ones get dedicated IDs."""
+        system = SystemTracker()
+        system.set_system_id({"hvac_air_distribution": "HVACAirDistribution1"})
+
+        assert system.allocate_air_distribution_for_heating_system() == "HVACAirDistribution1"
+        assert system.allocate_air_distribution_for_heating_system() == "HVACAirDistribution2"
+        assert system.extra_hvac_distributions == [
+            {"id": "HVACAirDistribution2", "type": "air_regular velocity"}
+        ]
 
     def test_add_flue_diameter(self):
         """Test adding flue diameters."""
