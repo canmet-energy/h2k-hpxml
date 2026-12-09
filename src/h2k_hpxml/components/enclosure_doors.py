@@ -38,7 +38,7 @@ def get_doors(h2k_doors, parent_type, model_data):
         # Handle subcomponents on door (windows)
         # Subcomponents not nested with HPXML
         h2k_windows = door.get("Components", {}).get("Window", {})
-        window_output = get_windows(h2k_windows, "Wall", model_data)
+        window_output = get_windows(h2k_windows, parent_type, model_data)
 
         hpxml_windows_doors = [*hpxml_windows_doors, *window_output["hpxml_windows"]]
         total_window_area = window_output["total_window_area"]
