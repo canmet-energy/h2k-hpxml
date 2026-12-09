@@ -1,5 +1,10 @@
 from ..core import h2k_parser as h2k
 
+# OS-HPXML models windows as 4 ft tall strips (width = area / 4). Empirically, areas
+# < 0.15 ft2 produce degenerate EnergyPlus surfaces; 0.01 ft2 also fails surround checks.
+# 0.25 ft2 keeps a small margin while still allowing typical door glass lites.
+_MIN_WINDOW_AREA_FT2 = 0.25
+
 
 def get_windows(h2k_windows, parent_type, model_data):
     parent_id = {
@@ -20,6 +25,22 @@ def get_windows(h2k_windows, parent_type, model_data):
         dup_window_count = h2k.get_number_field(window, "window_count")
         window_label = window.get("Label", "No Label")
 
+        window_height = h2k.get_number_field(window, "window_height")  # [ft]
+        window_width = h2k.get_number_field(window, "window_width")  # [ft]
+        window_area = round(window_height * window_width, 2)
+
+        if window_area < _MIN_WINDOW_AREA_FT2:
+            model_data.add_warning_message(
+                {
+                    "message": (
+                        f"Window '{window_label}' has area {window_area:.2f} ft2, below the "
+                        f"{_MIN_WINDOW_AREA_FT2:.1f} ft2 minimum required for stable EnergyPlus "
+                        "geometry; it has been omitted from the HPXML model."
+                    )
+                }
+            )
+            continue
+
         # Handling number of identical windows in h2k
         for _i in range(dup_window_count):
             model_data.inc_window_count()
@@ -27,11 +48,8 @@ def get_windows(h2k_windows, parent_type, model_data):
 
             window_rval = h2k.get_number_field(window, "window_r_value")
             window_shgc = h2k.get_number_field(window, "window_shgc")
-            window_height = h2k.get_number_field(window, "window_height")  # [ft]
-            window_width = h2k.get_number_field(window, "window_width")  # [ft]
             window_header_height = h2k.get_number_field(window, "window_header_height")  # [ft]
             window_overhang_width = h2k.get_number_field(window, "window_overhang_width")  # [ft]
-            window_area = round(window_height * window_width, 2)
             total_window_area += window_area
 
             if window_rval == 0:
