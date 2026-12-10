@@ -152,8 +152,9 @@ def process_building_details(
         basement_dict = (basement_dict if isinstance(basement_dict, list) else [basement_dict])[0]
         num_bg_storeys = 1 if "@exposedSurfacePerimeter" in basement_dict.keys() else 0
 
-        # Closed crawlspaces are modelled as conditioned basements (see enclosure_crawlspaces.py).
-        # Count them as a below-grade storey when no real basement is present.
+        # Closed (unvented) crawlspaces are modelled as conditioned basements
+        # (see enclosure_crawlspaces.py). Count them as a below-grade storey when
+        # no real basement is present. Vented crawlspaces keep the prior crawlspace path.
         if num_bg_storeys == 0:
             components = obj.get_val(h2k_dict, "HouseFile,House,Components") or {}
             crawlspaces = components.get("Crawlspace", [])
@@ -162,7 +163,7 @@ def process_building_details(
                 if not crawlspace:
                     continue
                 crawlspace_venting = h2k.get_selection_field(crawlspace, "crawlspace_vented")
-                if crawlspace_venting != "outside":
+                if crawlspace_venting == "crawlspace - unvented":
                     num_bg_storeys = 1
                     break
 
