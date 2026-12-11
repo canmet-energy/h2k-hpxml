@@ -53,6 +53,14 @@ class SystemTracker:
         self.suppl_heating_distribution_types = []
         self.system_ids = {"primary_heating": "HeatingSystem1"}
         self.flue_diameters = []
+        # OS-HPXML allows at most one HeatingSystem per HVACDistribution (HP/AC may share).
+        # Track which distribution IDs already have a HeatingSystem, plus any extras to emit.
+        self.heating_system_air_distribution_ids = []
+        self.heating_system_hydronic_distribution_ids = []
+        self.extra_hvac_distributions = []  # [{"id": ..., "type": "air_regular velocity"|"hydronic_radiator"}, ...]
+        self.air_distribution_count = 1
+        self.hydronic_distribution_count = 1
+        self.duct_count = 0
 
     def set_system_id(self, system_dict):
         """Set system IDs from dictionary."""
@@ -65,6 +73,47 @@ class SystemTracker:
     def add_flue_diameter(self, diameter):
         """Add flue diameter to list."""
         self.flue_diameters.append(diameter)
+
+    def next_duct_id(self):
+        """Return a document-unique duct SystemIdentifier id."""
+        self.duct_count += 1
+        return f"Ducts{self.duct_count}"
+
+    def allocate_air_distribution_for_heating_system(self):
+        """
+        Return an air HVACDistribution id for a HeatingSystem (furnace, etc.).
+
+        The first HeatingSystem may use HVACAirDistribution1 (shared with AC/HP).
+        Additional HeatingSystems get dedicated distributions so OS-HPXML does not
+        treat one furnace as another's "attached cooling" system.
+        """
+        primary_id = self.get_system_id("hvac_air_distribution")
+        if primary_id not in self.heating_system_air_distribution_ids:
+            self.heating_system_air_distribution_ids.append(primary_id)
+            return primary_id
+
+        self.air_distribution_count += 1
+        new_id = f"HVACAirDistribution{self.air_distribution_count}"
+        self.heating_system_air_distribution_ids.append(new_id)
+        self.extra_hvac_distributions.append({"id": new_id, "type": "air_regular velocity"})
+        return new_id
+
+    def allocate_hydronic_distribution_for_heating_system(self):
+        """
+        Return a hydronic HVACDistribution id for a HeatingSystem (boiler, etc.).
+
+        Same one-HeatingSystem-per-distribution rule as air distributions.
+        """
+        primary_id = self.get_system_id("hvac_hydronic_distribution")
+        if primary_id not in self.heating_system_hydronic_distribution_ids:
+            self.heating_system_hydronic_distribution_ids.append(primary_id)
+            return primary_id
+
+        self.hydronic_distribution_count += 1
+        new_id = f"HVACHydronicDistribution{self.hydronic_distribution_count}"
+        self.heating_system_hydronic_distribution_ids.append(new_id)
+        self.extra_hvac_distributions.append({"id": new_id, "type": "hydronic_radiator"})
+        return new_id
 
 
 class OperatingConditions:
@@ -391,6 +440,18 @@ class ModelData:
 
     def get_suppl_heating_distribution_types(self):
         return self._systems.suppl_heating_distribution_types
+
+    def get_extra_hvac_distributions(self):
+        return self._systems.extra_hvac_distributions
+
+    def next_duct_id(self):
+        return self._systems.next_duct_id()
+
+    def allocate_air_distribution_for_heating_system(self):
+        return self._systems.allocate_air_distribution_for_heating_system()
+
+    def allocate_hydronic_distribution_for_heating_system(self):
+        return self._systems.allocate_hydronic_distribution_for_heating_system()
 
     def set_flue_diameters(self, diameter):
         """Add flue diameter to list."""

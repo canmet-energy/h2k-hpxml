@@ -1,6 +1,6 @@
 {
-  "total_files": 7,
-  "valid_files": 7,
+  "total_files": 8,
+  "valid_files": 8,
   "invalid_files": 0,
   "files": {
     "baseline_WizardHouse_0.325": {
@@ -61,7 +61,7 @@
       "structure_info": {
         "root_element": "{http://hpxmlonline.com/2025/12}HPXML",
         "total_elements": 795,
-        "file_size_bytes": 33878,
+        "file_size_bytes": 33880,
         "has_building": true,
         "has_climate": false,
         "has_enclosure": true,
@@ -93,7 +93,7 @@
         },
         "climate": {},
         "validation": {
-          "file_size": 33878,
+          "file_size": 33880,
           "root_element": "{http://hpxmlonline.com/2025/12}HPXML",
           "namespace": null,
           "total_elements": 795
@@ -261,7 +261,7 @@
       "structure_info": {
         "root_element": "{http://hpxmlonline.com/2025/12}HPXML",
         "total_elements": 795,
-        "file_size_bytes": 33878,
+        "file_size_bytes": 33880,
         "has_building": true,
         "has_climate": false,
         "has_enclosure": true,
@@ -293,7 +293,7 @@
         },
         "climate": {},
         "validation": {
-          "file_size": 33878,
+          "file_size": 33880,
           "root_element": "{http://hpxmlonline.com/2025/12}HPXML",
           "namespace": null,
           "total_elements": 795
@@ -352,8 +352,57 @@
           "timestep": "60"
         }
       }
+    },
+    "baseline_MURB": {
+      "file_path": "tests/fixtures/expected_outputs/golden_files/baseline/baseline_MURB.xml",
+      "is_valid": true,
+      "errors": [],
+      "warnings": [],
+      "structure_info": {
+        "root_element": "{http://hpxmlonline.com/2025/12}HPXML",
+        "total_elements": 724,
+        "file_size_bytes": 30623,
+        "has_building": true,
+        "has_climate": false,
+        "has_enclosure": true,
+        "has_systems": true
+      },
+      "key_elements": {
+        "building_info": {
+          "site_type": null,
+          "building_type": null,
+          "conditioned_floor_area": "2724.2696",
+          "conditioned_building_volume": "22571.0",
+          "number_of_bedrooms": "2",
+          "number_of_bathrooms": "1"
+        },
+        "enclosure": {
+          "walls": 5,
+          "windows": 16,
+          "doors": 2,
+          "floors": 2,
+          "slabs": 1,
+          "roofs": 1
+        },
+        "systems": {
+          "heatingsystems": 1,
+          "heatpumps": 1,
+          "water_heating_systems": 1,
+          "ventilation_fans": 1
+        },
+        "climate": {},
+        "validation": {
+          "file_size": 30623,
+          "root_element": "{http://hpxmlonline.com/2025/12}HPXML",
+          "namespace": null,
+          "total_elements": 724
+        },
+        "simulation_control": {
+          "timestep": "60"
+        }
+      }
     }
   },
-  "generated_date": "2026-08-20T19:12:50.941205",
+  "generated_date": "2026-12-11T16:44:36.199123",
   "generated_by": "test_generate_baseline.py"
 }

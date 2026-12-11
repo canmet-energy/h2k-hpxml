@@ -150,7 +150,9 @@ def get_furnace(system_data, fraction_floor_area, model_data):
 
     furnace_dict = {
         "SystemIdentifier": {"@id": f"SupplHeatingSystem{rank}"},
-        "DistributionSystem": {"@idref": model_data.get_system_id("hvac_air_distribution")},
+        "DistributionSystem": {
+            "@idref": model_data.allocate_air_distribution_for_heating_system()
+        },
         "HeatingSystemType": {"Furnace": None},  # potential to add pilot light info later
         "HeatingSystemFuel": furnace_fuel_type,
         "HeatingCapacity": furnace_capacity,
@@ -185,7 +187,9 @@ def get_boiler(system_data, fraction_floor_area, model_data):
 
     boiler_dict = {
         "SystemIdentifier": {"@id": f"SupplHeatingSystem{rank}"},
-        "DistributionSystem": {"@idref": model_data.get_system_id("hvac_hydronic_distribution")},
+        "DistributionSystem": {
+            "@idref": model_data.allocate_hydronic_distribution_for_heating_system()
+        },
         "HeatingSystemType": {"Boiler": None},  # potential to add pilot light info later
         "HeatingSystemFuel": boiler_fuel_type,
         "HeatingCapacity": boiler_capacity,

@@ -626,3 +626,88 @@ def get_ceilings(h2k_dict, model_data=None):
         "skylights": hpxml_skylights,
         "ceiling_floors": hpxml_floors,
     }
+
+
+
+def get_adiabatic_ceilings(h2k_dict, ceiling_area, model_data=None, adiabatic_type="attic-roof"):
+    if model_data is None:
+        model_data = {}
+
+    hpxml_attics = []
+    hpxml_roofs = []
+    hpxml_floors = []
+    ceiling_label = "AdiabaticCeiling"
+    ceiling_rval = 100  # Assumed adiabatic; high R-value to be safe
+
+    if adiabatic_type == "floor":
+        # Simple ceiling floor (no attic/roof), similar to MURB common-surface ceilings
+        model_data.inc_floor_count()
+        floor_id = f"Floor{model_data.get_floor_count()}"
+
+        new_floor = {
+            "SystemIdentifier": {"@id": floor_id},
+            "ExteriorAdjacentTo": "other housing unit",
+            "InteriorAdjacentTo": "conditioned space",  # always
+            "FloorOrCeiling": "ceiling",
+            "FloorType": {"WoodFrame": None},  # for now, always WoodFrame
+            "Area": ceiling_area,  # [ft2]
+            "InteriorFinish": {"Type": "gypsum board"},  # default for ceiling floors
+            "Insulation": {
+                "SystemIdentifier": {"@id": f"{floor_id}Insulation"},
+                "AssemblyEffectiveRValue": ceiling_rval,
+            },
+            "extension": {"H2kLabel": f"{ceiling_label}"},
+        }
+
+        hpxml_floors = [*hpxml_floors, new_floor]
+
+    else:
+        # Test purposes only: Not truly adiabatic because it's lacking "ExteriorAdjacentTo": "other housing unit"
+        # attic-roof: flat Attic (AtticType = FlatRoof) + roof
+        # R-values must be applied to roof
+        roof_absorptance = h2k.get_number_field(h2k_dict, "roof_absorptance")
+        roof_material = h2k.get_selection_field(h2k_dict, "roof_material")
+
+        model_data.inc_roof_count()
+        model_data.inc_attic_count()
+
+        roof_id = f"Roof{model_data.get_roof_count()}"
+        attic_id = f"Attic{model_data.get_attic_count()}"
+
+        roof_pitch = 0
+        roof_rval = 5.678 * (0.111 + 0.078)  # default in h2k
+
+        new_roof = {
+            "SystemIdentifier": {"@id": roof_id},
+            "InteriorAdjacentTo": "conditioned space",  # always
+            "Area": ceiling_area,
+            "RoofType": roof_material,
+            "SolarAbsorptance": roof_absorptance,
+            "Emittance": "0.9",  # Default in HPXML
+            "InteriorFinish": {"Type": "gypsum board"},
+            "Pitch": roof_pitch,
+            "RadiantBarrier": "false",  # Default
+            "Insulation": {
+                "SystemIdentifier": {"@id": f"{roof_id}Insulation"},
+                "AssemblyEffectiveRValue": round(ceiling_rval + roof_rval, 2),
+            },
+            "extension": {"H2kLabel": f"{ceiling_label}"},
+        }
+
+        new_attic = {
+            "SystemIdentifier": {"@id": attic_id},
+            "AtticType": {
+                "FlatRoof": None,
+            },
+            "AttachedToRoof": {"@idref": roof_id},
+            "extension": {"H2kLabel": f"{ceiling_label}"},
+        }
+
+        hpxml_attics = [*hpxml_attics, new_attic]
+        hpxml_roofs = [*hpxml_roofs, new_roof]
+
+    return {
+        "attics": hpxml_attics,
+        "roofs": hpxml_roofs,
+        "ceiling_floors": hpxml_floors,
+    }
