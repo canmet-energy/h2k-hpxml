@@ -16,6 +16,7 @@ from __future__ import annotations
 
 import shutil
 import uuid
+from pathlib import Path
 
 import pytest
 
@@ -39,7 +40,7 @@ def hpxml_os_path():
     path = get_hpxml_os_path()
     if not path:
         pytest.skip("OpenStudio-HPXML not installed")
-    return path
+    return Path(path)
 
 
 @pytest.mark.operating_parity
@@ -57,9 +58,7 @@ def test_soc_operating_parity(case_info, check_openstudio_bindings, hpxml_os_pat
 
     try:
         compare_dict = run_operating_parity_compare(h2k_path, hpxml_os_path, work_subdir)
-        failures = assert_operating_parity(
-            compare_dict, case_expectations, defaults, h2k_filename
-        )
+        failures = assert_operating_parity(compare_dict, case_expectations, defaults, h2k_filename)
         assert not failures, "\n".join(failures)
     finally:
         if work_path.exists():

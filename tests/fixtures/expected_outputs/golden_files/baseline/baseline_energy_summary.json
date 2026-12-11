@@ -1,56 +1,63 @@
 {
-  "generated_date": "2026-08-20T19:12:50.909879",
+  "generated_date": "2026-12-11T16:44:36.157920",
   "results": {
     "WizardHouse_0.325.h2k": {
       "source_file": "WizardHouse_0.325.h2k",
       "baseline_file": "baseline_WizardHouse_0.325.json",
       "hpxml_baseline": "baseline_WizardHouse_0.325.xml",
       "sql_records": 14,
-      "processed_date": "2026-08-20T19:11:24.062685"
+      "processed_date": "2026-12-11T16:42:52.546339"
     },
     "ERS-EX-10001.H2K": {
       "source_file": "ERS-EX-10001.H2K",
       "baseline_file": "baseline_ERS-EX-10001.json",
       "hpxml_baseline": "baseline_ERS-EX-10001.xml",
       "sql_records": 14,
-      "processed_date": "2026-08-20T19:11:41.769329"
+      "processed_date": "2026-12-11T16:43:08.333198"
     },
     "WizardHouse.h2k": {
       "source_file": "WizardHouse.h2k",
       "baseline_file": "baseline_WizardHouse.json",
       "hpxml_baseline": "baseline_WizardHouse.xml",
       "sql_records": 14,
-      "processed_date": "2026-08-20T19:11:53.847044"
+      "processed_date": "2026-12-11T16:43:21.514897"
     },
     "WizardHouse_0.13.h2k": {
       "source_file": "WizardHouse_0.13.h2k",
       "baseline_file": "baseline_WizardHouse_0.13.json",
       "hpxml_baseline": "baseline_WizardHouse_0.13.xml",
       "sql_records": 14,
-      "processed_date": "2026-08-20T19:12:09.174215"
+      "processed_date": "2026-12-11T16:43:35.102178"
     },
     "WizardHouse_0.195.h2k": {
       "source_file": "WizardHouse_0.195.h2k",
       "baseline_file": "baseline_WizardHouse_0.195.json",
       "hpxml_baseline": "baseline_WizardHouse_0.195.xml",
       "sql_records": 14,
-      "processed_date": "2026-08-20T19:12:21.230073"
+      "processed_date": "2026-12-11T16:43:48.709014"
     },
     "ERS-EX-10000.H2K": {
       "source_file": "ERS-EX-10000.H2K",
       "baseline_file": "baseline_ERS-EX-10000.json",
       "hpxml_baseline": "baseline_ERS-EX-10000.xml",
       "sql_records": 14,
-      "processed_date": "2026-08-20T19:12:38.492095"
+      "processed_date": "2026-12-11T16:44:04.470396"
     },
     "WizardHouse_0.26.h2k": {
       "source_file": "WizardHouse_0.26.h2k",
       "baseline_file": "baseline_WizardHouse_0.26.json",
       "hpxml_baseline": "baseline_WizardHouse_0.26.xml",
       "sql_records": 14,
-      "processed_date": "2026-08-20T19:12:50.909859"
+      "processed_date": "2026-12-11T16:44:18.133306"
+    },
+    "MURB.h2k": {
+      "source_file": "MURB.h2k",
+      "baseline_file": "baseline_MURB.json",
+      "hpxml_baseline": "baseline_MURB.xml",
+      "sql_records": 14,
+      "processed_date": "2026-12-11T16:44:36.157901"
     }
   },
-  "total_files": 7,
+  "total_files": 8,
   "generated_by": "test_generate_baseline.py"
 }
