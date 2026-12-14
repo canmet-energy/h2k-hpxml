@@ -47,7 +47,6 @@ def get_crawlspaces(h2k_dict, model_data=None):
         crawlspace_label = crawlspace.get("Label", "No Label")
         crawlspace_venting = h2k.get_selection_field(crawlspace, "crawlspace_vented")
         is_open_crawlspace = crawlspace_venting == "outside"
-        is_crawlspace_vented = crawlspace_venting == "crawlspace - vented"
         # Closed maps to "crawlspace - unvented" in config_selection.json
         is_closed_crawlspace = crawlspace_venting == "crawlspace - unvented"
 
@@ -70,13 +69,14 @@ def get_crawlspaces(h2k_dict, model_data=None):
         slab_id = f"Slab{model_data.get_slab_count()}"
         floor_id = f"Floor{model_data.get_floor_count()}"
 
-        # Closed → basement; vented → crawlspace - conditioned (matches prior h2k assumptions); open → outside
+        # Closed → basement; vented → crawlspace - unvented; open → outside.
+        # OS-HPXML v1.13+ no longer allows conditioned crawlspaces and recommends unvented instead.
         if is_open_crawlspace:
             interior_adjacent = "outside"
         elif is_closed_crawlspace:
             interior_adjacent = "basement - conditioned"
         else:
-            interior_adjacent = "crawlspace - conditioned"
+            interior_adjacent = "crawlspace - unvented"
 
         model_data.set_building_details(
             {
@@ -182,12 +182,7 @@ def get_crawlspaces(h2k_dict, model_data=None):
         if is_closed_crawlspace:
             foundation_type = {"Basement": {"Conditioned": is_crawlspace_heated}}
         else:
-            foundation_type = {
-                "Crawlspace": {
-                    "Vented": is_crawlspace_vented,
-                    "Conditioned": is_crawlspace_heated,
-                }
-            }
+            foundation_type = {"Crawlspace": {"Vented": False}}
 
         new_foundation = {
             "SystemIdentifier": {"@id": foundation_id},

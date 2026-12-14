@@ -3,12 +3,12 @@
   "energy_data": {
     "ELECTRICITY": {
       "NET": {
-        "value": 67468642996.228836,
+        "value": 67121380707.08094,
         "units": "J",
         "key_value": null
       },
       "TOTAL": {
-        "value": 67468642996.228836,
+        "value": 67121380707.08094,
         "units": "J",
         "key_value": null
       }
@@ -36,7 +36,7 @@
     },
     "crankcase heater1": {
       "InteriorEquipment:Electricity:Zone:CONDITIONED SPACE": {
-        "value": 318218594.7121898,
+        "value": 328781407.2226508,
         "units": "J",
         "key_value": null
       }
@@ -57,7 +57,7 @@
     },
     "fridge": {
       "InteriorEquipment:Electricity:Zone:CONDITIONED SPACE": {
-        "value": 4194931554.9491777,
+        "value": 4201139744.212511,
         "units": "J",
         "key_value": null
       }
@@ -100,13 +100,7 @@
         },
         "Total Building Area": {
           "Area": {
-            "value": 346.83,
-            "units": "m2"
-          }
-        },
-        "Unconditioned Building Area": {
-          "Area": {
-            "value": 93.74,
+            "value": 253.09,
             "units": "m2"
           }
         }
@@ -114,7 +108,7 @@
       "Comfort and Setpoint Not Met Summary": {
         "Time Not Comfortable Based on Simple ASHRAE 55-2004": {
           "Facility": {
-            "value": 5072.0,
+            "value": 5001.0,
             "units": "Hours"
           }
         }
@@ -122,7 +116,7 @@
       "Electric Loads Satisfied": {
         "Electricity Coming From Utility": {
           "Electricity": {
-            "value": 67.469,
+            "value": 67.121,
             "units": "GJ"
           },
           "Percent Electricity": {
@@ -132,7 +126,7 @@
         },
         "Net Electricity From Utility": {
           "Electricity": {
-            "value": 67.469,
+            "value": 67.121,
             "units": "GJ"
           },
           "Percent Electricity": {
@@ -142,7 +136,7 @@
         },
         "Total Electricity End Uses": {
           "Electricity": {
-            "value": 67.469,
+            "value": 67.121,
             "units": "GJ"
           },
           "Percent Electricity": {
@@ -152,7 +146,7 @@
         },
         "Total On-Site and Utility Electric Sources": {
           "Electricity": {
-            "value": 67.469,
+            "value": 67.121,
             "units": "GJ"
           },
           "Percent Electricity": {
@@ -164,25 +158,25 @@
       "End Uses": {
         "Cooling": {
           "Electricity": {
-            "value": 1.32,
+            "value": 1.44,
             "units": "GJ"
           }
         },
         "Fans": {
           "Electricity": {
-            "value": 0.14,
+            "value": 0.09,
             "units": "GJ"
           }
         },
         "Heating": {
           "Electricity": {
-            "value": 13.55,
+            "value": 13.12,
             "units": "GJ"
           }
         },
         "Interior Equipment": {
           "Electricity": {
-            "value": 28.11,
+            "value": 28.12,
             "units": "GJ"
           }
         },
@@ -194,7 +188,7 @@
         },
         "Total End Uses": {
           "Electricity": {
-            "value": 67.47,
+            "value": 67.12,
             "units": "GJ"
           },
           "Water": {
@@ -204,7 +198,7 @@
         },
         "Water Systems": {
           "Electricity": {
-            "value": 19.89,
+            "value": 19.88,
             "units": "GJ"
           },
           "Water": {
@@ -216,25 +210,25 @@
       "End Uses By Space Type": {
         "Cooling:Unassigned": {
           "Electricity": {
-            "value": 1.32,
+            "value": 1.44,
             "units": "GJ"
           }
         },
         "Fans:Unassigned": {
           "Electricity": {
-            "value": 0.14,
+            "value": 0.09,
             "units": "GJ"
           }
         },
         "Heating:Unassigned": {
           "Electricity": {
-            "value": 13.55,
+            "value": 13.12,
             "units": "GJ"
           }
         },
         "Interior Equipment:GENERAL": {
           "Electricity": {
-            "value": 28.11,
+            "value": 28.12,
             "units": "GJ"
           }
         },
@@ -246,7 +240,7 @@
         },
         "Water Systems:Unassigned": {
           "Electricity": {
-            "value": 19.89,
+            "value": 19.88,
             "units": "GJ"
           },
           "Water": {
@@ -258,19 +252,19 @@
       "End Uses By Subcategory": {
         "Cooling:General": {
           "Electricity": {
-            "value": 1.32,
+            "value": 1.44,
             "units": "GJ"
           }
         },
         "Fans:supply fan": {
           "Electricity": {
-            "value": 0.14,
+            "value": 0.09,
             "units": "GJ"
           }
         },
         "Heating:General": {
           "Electricity": {
-            "value": 13.55,
+            "value": 13.12,
             "units": "GJ"
           }
         },
@@ -294,7 +288,7 @@
         },
         "Interior Equipment:crankcase heater1": {
           "Electricity": {
-            "value": 0.32,
+            "value": 0.33,
             "units": "GJ"
           }
         },
@@ -312,7 +306,7 @@
         },
         "Interior Equipment:fridge": {
           "Electricity": {
-            "value": 4.19,
+            "value": 4.2,
             "units": "GJ"
           }
         },
@@ -342,7 +336,7 @@
         },
         "Water Systems:General": {
           "Electricity": {
-            "value": 19.89,
+            "value": 19.88,
             "units": "GJ"
           }
         },
@@ -388,57 +382,57 @@
       "Site and Source Energy": {
         "Net Site Energy": {
           "Energy Per Conditioned Building Area": {
-            "value": 266.58,
+            "value": 265.2,
             "units": "MJ/m2"
           },
           "Energy Per Total Building Area": {
-            "value": 194.53,
+            "value": 265.2,
             "units": "MJ/m2"
           },
           "Total Energy": {
-            "value": 67.47,
+            "value": 67.12,
             "units": "GJ"
           }
         },
         "Net Source Energy": {
           "Energy Per Conditioned Building Area": {
-            "value": 844.25,
+            "value": 839.9,
             "units": "MJ/m2"
           },
           "Energy Per Total Building Area": {
-            "value": 616.07,
+            "value": 839.9,
             "units": "MJ/m2"
           },
           "Total Energy": {
-            "value": 213.67,
+            "value": 212.57,
             "units": "GJ"
           }
         },
         "Total Site Energy": {
           "Energy Per Conditioned Building Area": {
-            "value": 266.58,
+            "value": 265.2,
             "units": "MJ/m2"
           },
           "Energy Per Total Building Area": {
-            "value": 194.53,
+            "value": 265.2,
             "units": "MJ/m2"
           },
           "Total Energy": {
-            "value": 67.47,
+            "value": 67.12,
             "units": "GJ"
           }
         },
         "Total Source Energy": {
           "Energy Per Conditioned Building Area": {
-            "value": 844.25,
+            "value": 839.9,
             "units": "MJ/m2"
           },
           "Energy Per Total Building Area": {
-            "value": 616.07,
+            "value": 839.9,
             "units": "MJ/m2"
           },
           "Total Energy": {
-            "value": 213.67,
+            "value": 212.57,
             "units": "GJ"
           }
         }
@@ -526,7 +520,7 @@
       "Utility Use Per Conditioned Floor Area": {
         "HVAC": {
           "Electricity Intensity": {
-            "value": 137.88,
+            "value": 136.45,
             "units": "MJ/m2"
           },
           "Water Intensity": {
@@ -542,13 +536,13 @@
         },
         "Other": {
           "Electricity Intensity": {
-            "value": 111.05,
+            "value": 111.12,
             "units": "MJ/m2"
           }
         },
         "Total": {
           "Electricity Intensity": {
-            "value": 266.58,
+            "value": 265.2,
             "units": "MJ/m2"
           },
           "Water Intensity": {
@@ -560,25 +554,25 @@
       "Utility Use Per Total Floor Area": {
         "HVAC": {
           "Electricity Intensity": {
-            "value": 100.62,
+            "value": 136.45,
             "units": "MJ/m2"
           }
         },
         "Lighting": {
           "Electricity Intensity": {
-            "value": 12.87,
+            "value": 17.64,
             "units": "MJ/m2"
           }
         },
         "Other": {
           "Electricity Intensity": {
-            "value": 81.04,
+            "value": 111.12,
             "units": "MJ/m2"
           }
         },
         "Total": {
           "Electricity Intensity": {
-            "value": 194.53,
+            "value": 265.2,
             "units": "MJ/m2"
           }
         }
@@ -620,163 +614,163 @@
       "Annual and Peak Values - Electricity": {
         "Cogeneration:ElectricityNet": {
           "Electricity Annual Value": {
-            "value": 67.47,
+            "value": 67.12,
             "units": "GJ"
           }
         },
         "Cogeneration:ElectricityPurchased": {
           "Electricity Annual Value": {
-            "value": 67.47,
+            "value": 67.12,
             "units": "GJ"
           }
         },
         "Cooling:Electricity": {
           "Electricity Annual Value": {
-            "value": 1.32,
+            "value": 1.44,
             "units": "GJ"
           }
         },
         "ELECTRICITY:CRITICAL": {
           "Electricity Annual Value": {
-            "value": 67.47,
+            "value": 67.12,
             "units": "GJ"
           }
         },
         "ELECTRICITY:NET": {
           "Electricity Annual Value": {
-            "value": 67.47,
+            "value": 67.12,
             "units": "GJ"
           }
         },
         "ELECTRICITY:NETCRITICAL": {
           "Electricity Annual Value": {
-            "value": 67.47,
+            "value": 67.12,
             "units": "GJ"
           }
         },
         "ELECTRICITY:TOTAL": {
           "Electricity Annual Value": {
-            "value": 67.47,
+            "value": 67.12,
             "units": "GJ"
           }
         },
         "Electricity:Building": {
           "Electricity Annual Value": {
-            "value": 32.57,
+            "value": 32.59,
             "units": "GJ"
           }
         },
         "Electricity:Facility": {
           "Electricity Annual Value": {
-            "value": 67.47,
+            "value": 67.12,
             "units": "GJ"
           }
         },
         "Electricity:HVAC": {
           "Electricity Annual Value": {
-            "value": 15.01,
+            "value": 14.65,
             "units": "GJ"
           }
         },
         "Electricity:Plant": {
           "Electricity Annual Value": {
-            "value": 19.89,
+            "value": 19.88,
             "units": "GJ"
           }
         },
         "Electricity:SpaceType:GENERAL": {
           "Electricity Annual Value": {
-            "value": 32.57,
+            "value": 32.59,
             "units": "GJ"
           }
         },
         "Electricity:Zone:CONDITIONED SPACE": {
           "Electricity Annual Value": {
-            "value": 32.57,
+            "value": 32.59,
             "units": "GJ"
           }
         },
         "ElectricityNet:Facility": {
           "Electricity Annual Value": {
-            "value": 67.47,
+            "value": 67.12,
             "units": "GJ"
           }
         },
         "ElectricityNet:Plant": {
           "Electricity Annual Value": {
-            "value": 67.47,
+            "value": 67.12,
             "units": "GJ"
           }
         },
         "ElectricityPurchased:Facility": {
           "Electricity Annual Value": {
-            "value": 67.47,
+            "value": 67.12,
             "units": "GJ"
           }
         },
         "ElectricityPurchased:Plant": {
           "Electricity Annual Value": {
-            "value": 67.47,
+            "value": 67.12,
             "units": "GJ"
           }
         },
         "Fans:Electricity": {
           "Electricity Annual Value": {
-            "value": 0.14,
+            "value": 0.09,
             "units": "GJ"
           }
         },
         "General:Cogeneration:ElectricityNet": {
           "Electricity Annual Value": {
-            "value": 67.47,
+            "value": 67.12,
             "units": "GJ"
           }
         },
         "General:Cogeneration:ElectricityPurchased": {
           "Electricity Annual Value": {
-            "value": 67.47,
+            "value": 67.12,
             "units": "GJ"
           }
         },
         "General:Cooling:Electricity": {
           "Electricity Annual Value": {
-            "value": 1.32,
+            "value": 1.44,
             "units": "GJ"
           }
         },
         "General:Heating:Electricity": {
           "Electricity Annual Value": {
-            "value": 13.55,
+            "value": 13.12,
             "units": "GJ"
           }
         },
         "General:WaterSystems:Electricity": {
           "Electricity Annual Value": {
-            "value": 19.89,
+            "value": 19.88,
             "units": "GJ"
           }
         },
         "Heating:Electricity": {
           "Electricity Annual Value": {
-            "value": 13.55,
+            "value": 13.12,
             "units": "GJ"
           }
         },
         "InteriorEquipment:Electricity": {
           "Electricity Annual Value": {
-            "value": 28.11,
+            "value": 28.12,
             "units": "GJ"
           }
         },
         "InteriorEquipment:Electricity:SpaceType:GENERAL": {
           "Electricity Annual Value": {
-            "value": 28.11,
+            "value": 28.12,
             "units": "GJ"
           }
         },
         "InteriorEquipment:Electricity:Zone:CONDITIONED SPACE": {
           "Electricity Annual Value": {
-            "value": 28.11,
+            "value": 28.12,
             "units": "GJ"
           }
         },
@@ -800,7 +794,7 @@
         },
         "WaterSystems:Electricity": {
           "Electricity Annual Value": {
-            "value": 19.89,
+            "value": 19.88,
             "units": "GJ"
           }
         },
@@ -860,19 +854,19 @@
         },
         "crankcase heater1:InteriorEquipment:Electricity": {
           "Electricity Annual Value": {
-            "value": 0.32,
+            "value": 0.33,
             "units": "GJ"
           }
         },
         "crankcase heater1:InteriorEquipment:Electricity:SpaceType:GENERAL": {
           "Electricity Annual Value": {
-            "value": 0.32,
+            "value": 0.33,
             "units": "GJ"
           }
         },
         "crankcase heater1:InteriorEquipment:Electricity:Zone:CONDITIONED SPACE": {
           "Electricity Annual Value": {
-            "value": 0.32,
+            "value": 0.33,
             "units": "GJ"
           }
         },
@@ -914,19 +908,19 @@
         },
         "fridge:InteriorEquipment:Electricity": {
           "Electricity Annual Value": {
-            "value": 4.19,
+            "value": 4.2,
             "units": "GJ"
           }
         },
         "fridge:InteriorEquipment:Electricity:SpaceType:GENERAL": {
           "Electricity Annual Value": {
-            "value": 4.19,
+            "value": 4.2,
             "units": "GJ"
           }
         },
         "fridge:InteriorEquipment:Electricity:Zone:CONDITIONED SPACE": {
           "Electricity Annual Value": {
-            "value": 4.19,
+            "value": 4.2,
             "units": "GJ"
           }
         },
@@ -1004,7 +998,7 @@
         },
         "supply fan:Fans:Electricity": {
           "Electricity Annual Value": {
-            "value": 0.14,
+            "value": 0.09,
             "units": "GJ"
           }
         }
@@ -1018,37 +1012,37 @@
         },
         "Cooling:EnergyTransfer": {
           "Annual Value": {
-            "value": 4.99,
+            "value": 5.49,
             "units": "GJ"
           }
         },
         "Cooling:EnergyTransfer:Zone:CONDITIONED SPACE": {
           "Annual Value": {
-            "value": 4.99,
+            "value": 5.49,
             "units": "GJ"
           }
         },
         "CoolingCoils:EnergyTransfer": {
           "Annual Value": {
-            "value": 6.83,
+            "value": 7.6,
             "units": "GJ"
           }
         },
         "EnergyTransfer:Building": {
           "Annual Value": {
-            "value": 41.39,
+            "value": 40.5,
             "units": "GJ"
           }
         },
         "EnergyTransfer:Facility": {
           "Annual Value": {
-            "value": 101.79,
+            "value": 100.32,
             "units": "GJ"
           }
         },
         "EnergyTransfer:HVAC": {
           "Annual Value": {
-            "value": 43.09,
+            "value": 42.52,
             "units": "GJ"
           }
         },
@@ -1060,31 +1054,31 @@
         },
         "EnergyTransfer:Zone:CONDITIONED SPACE": {
           "Annual Value": {
-            "value": 41.39,
+            "value": 40.5,
             "units": "GJ"
           }
         },
         "General:Cooling:EnergyTransfer": {
           "Annual Value": {
-            "value": 4.99,
+            "value": 5.49,
             "units": "GJ"
           }
         },
         "General:Cooling:EnergyTransfer:Zone:CONDITIONED SPACE": {
           "Annual Value": {
-            "value": 4.99,
+            "value": 5.49,
             "units": "GJ"
           }
         },
         "General:Heating:EnergyTransfer": {
           "Annual Value": {
-            "value": 36.4,
+            "value": 35.0,
             "units": "GJ"
           }
         },
         "General:Heating:EnergyTransfer:Zone:CONDITIONED SPACE": {
           "Annual Value": {
-            "value": 36.4,
+            "value": 35.0,
             "units": "GJ"
           }
         },
@@ -1096,19 +1090,19 @@
         },
         "Heating:EnergyTransfer": {
           "Annual Value": {
-            "value": 36.4,
+            "value": 35.0,
             "units": "GJ"
           }
         },
         "Heating:EnergyTransfer:Zone:CONDITIONED SPACE": {
           "Annual Value": {
-            "value": 36.4,
+            "value": 35.0,
             "units": "GJ"
           }
         },
         "HeatingCoils:EnergyTransfer": {
           "Annual Value": {
-            "value": 36.19,
+            "value": 34.85,
             "units": "GJ"
           }
         },
@@ -1250,6 +1244,6 @@
     }
   },
   "sql_records": 14,
-  "processed_date": "2026-12-11T16:44:36.154631",
+  "processed_date": "2026-12-14T18:38:18.677583",
   "generated_by": "test_generate_baseline.py"
 }

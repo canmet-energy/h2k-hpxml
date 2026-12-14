@@ -786,7 +786,7 @@
       <xs:enumeration value="ground"/>
       <xs:enumeration value="other housing unit"/>
       <xs:enumeration value="other non-freezing space"/>
-      <xs:enumeration value="crawlspace - conditioned"/>
+      <xs:enumeration value="crawlspace - unvented"/>
     </xs:restriction>
   </xs:simpleType>
 
@@ -795,7 +795,7 @@
       <xs:enumeration value="conditioned space"/>
       <xs:enumeration value="attic - vented"/>
       <xs:enumeration value="basement - conditioned"/>
-      <xs:enumeration value="crawlspace - conditioned"/>
+      <xs:enumeration value="crawlspace - unvented"/>
     </xs:restriction>
   </xs:simpleType>
 

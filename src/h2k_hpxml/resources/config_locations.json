@@ -8,7 +8,6 @@
     "basement - unconditioned":{"description":"","temperature":"EnergyPlus calculation","building_type":"Any"},
     "crawlspace - vented":{"description":"","temperature":"EnergyPlus calculation","building_type":"Any"},
     "crawlspace - unvented":{"description":"","temperature":"EnergyPlus calculation","building_type":"Any"},
-    "crawlspace - conditioned":{"description":"Below-grade conditioned space maintained at setpoint","temperature":"EnergyPlus calculation","building_type":"Any"},
     "garage":{"description":"Single-family garage (not shared parking)","temperature":"EnergyPlus calculation","building_type":"Any"},
     "manufactured home underbelly":{"description":"Underneath the belly, ambient environment","temperature":"Weather data","building_type":"Manufactured only"},
     "manufactured home belly":{"description":"Within the belly","temperature":"Same as conditioned space","building_type":"Manufactured only"},

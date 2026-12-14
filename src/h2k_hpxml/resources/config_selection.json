@@ -156,8 +156,7 @@
             "metal surfacing",
             "plastic/rubber/synthetic sheeting",
             "expanded polystyrene sheathing",
-            "concrete",
-            "cool roof"
+            "concrete"
         ],
         "default": "asphalt or fiberglass shingles"
     },
@@ -473,7 +472,6 @@
             "garage",
             "crawlspace - unvented",
             "crawlspace - vented",
-            "crawlspace - conditioned",
             "other exterior",
             "other housing unit",
             "other heated space",
